@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khung bố cục: cổng video dạng lưới</title>
+<meta name="claude:search" content="Bản dựng lại cấu trúc và bố cục của một trang chủ cổng video: header cố định, thanh bên, ô tìm kiếm lớn, tab lọc, thanh sắp xếp, lưới thẻ video 3:2 và phân trang. Chỉ dùng nội dung giữ chỗ. Giống một mẫu layout streaming.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#000;--side:#000;--line:#2b2b2b;--text:#fff;--mute:#a3a3a3;--acc:#fff;--accsoft:rgba(255,255,255,.1);--ph:#141414;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(56px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* 1. Header cố định, cao 56px: [menu][logo] — [tìm kiếm] — [ngôn ngữ][giao diện][tài khoản] */
+.hdr{position:sticky;top:0;z-index:50;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.hdr .l,.hdr .r{display:flex;align-items:center;gap:8px}
+.ibtn{height:36px;min-width:36px;padding:0 10px;border:1px solid #fff;border-radius:0;background:transparent}
+.logo{display:inline-flex;align-items:center;gap:8px;line-height:1}
+.logo span{background:#e6e6e6;color:#000;padding:6px 8px 5px;font-size:20px;font-weight:900;letter-spacing:-.04em}
+.logo b{font-size:14px;font-weight:400;letter-spacing:.14em;color:#fff}
+.hsearch{flex:1;max-width:640px;margin:0 16px;display:none}
+.hsearch input{width:100%;height:36px;border:1px solid #fff;border-radius:0;background:var(--bg);color:var(--text);padding:0 14px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--ph)}
+
+/* 2. Thân trang: [sidebar 220px cố định] + [main] */
+.body{display:flex}
+.side{display:none;position:sticky;top:56px;width:220px;height:calc(100vh - 56px);overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:12px 8px;flex:none}
+.side h4{margin:14px 12px 6px;font-size:11px;font-weight:600;color:var(--mute)}
+.side hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.side a{display:flex;gap:12px;align-items:center;padding:8px 12px;border:1px solid #fff;border-radius:0;font-weight:600;font-size:13px;color:var(--text)}
+.side a i{width:18px;height:18px;border-radius:5px;background:currentColor;opacity:.55}
+.side a.on{background:var(--accsoft);color:var(--text)}.side a.on i{background:var(--acc);opacity:1}
+body.menu .side{display:block;position:fixed;z-index:45;top:calc(56px + env(safe-area-inset-top,0px))}
+main{flex:1;min-width:0;padding:8px 8px 24px}
+.wrap{max-width:1900px;margin:0 auto}
+
+/* 3. Hero tìm kiếm: tiêu đề, mô tả, chip từ khóa cuộn ngang, ô tìm kiếm lớn */
+.hero{max-width:896px;margin:0 auto;padding:0;text-align:center}
+.hero h1{margin:0;font-size:clamp(28px,5vw,45px);line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.hero p{margin:12px auto 0;max-width:640px;color:var(--mute)}
+.chips{display:flex;gap:10px;justify-content:center;overflow-x:auto;padding:2px 4px 8px;scrollbar-width:none}
+.sort,.sortsel{display:none!important}
+.chips a{flex:none;border:1px solid #fff;background:var(--panel);color:var(--text);border-radius:0;padding:7px 14px;font-size:12px;font-weight:500}
+.chips a.hi{background:var(--accsoft);color:#fff}
+.bigsearch{display:flex;align-items:center;gap:8px;width:100%;max-width:400px;height:36px;margin:6px auto 0;border:0;border-bottom:1px solid var(--bd);background:transparent;transition:border-color .2s}
+.bigsearch:focus-within{border-bottom-color:#fff}
+.bigsearch svg{flex:none;width:16px;height:16px;color:var(--mute)}
+.bigsearch input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--text);padding:0;font:inherit;font-size:14px}
+.bigsearch input:focus-visible{outline:none}
+
+
+/* 4. Tab lọc: dính dưới header, cuộn ngang */
+.tabs{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:20;display:flex;gap:6px;align-items:center;overflow-x:auto;margin:8px -8px 4px;padding:6px 8px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.pill{flex:none;border:1px solid #fff;background:transparent;border-radius:0;padding:6px 14px;font-size:13px;font-weight:600;color:#fff}
+.pill.on{background:#fff;color:#000}
+.sort{display:none;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.sortsel{display:block;margin:0 0 16px auto;max-width:220px;width:100%;height:40px;border:1px solid #fff;border-radius:0;background:var(--panel);color:var(--text);padding:0 12px;font:inherit}
+
+/* 5. Lưới thẻ: 2 cột (mobile) → 3 → 4; thẻ tỉ lệ 3:2 */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px}
+.card{display:block}
+.thumb{position:relative;aspect-ratio:3/2;border-radius:0;overflow:hidden;background:var(--ph);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;color:var(--mute);font-size:12px;letter-spacing:.1em}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 28%,rgba(0,0,0,.18) 58%,rgba(0,0,0,.7))}
+.badge{position:absolute;z-index:1;left:8px;top:8px;border:1px solid #fff;background:rgba(0,0,0,.6);color:#fff;border-radius:0;padding:1px 8px;font-size:10px;font-weight:500}
+.dur{position:absolute;z-index:1;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:4px;padding:1px 6px;font-size:10px}
+.play{position:absolute;z-index:1;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.play span{width:44px;height:44px;border:1px solid #fff;border-radius:0;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff}
+.card:hover .play,.card:focus-visible .play{opacity:1}
+.card:hover .thumb{box-shadow:0 0 0 1px var(--acc)}
+.meta{padding:6px 2px 0}
+.code{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:var(--acc)}
+.code::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--acc),transparent);opacity:.35}
+.ttl{margin:3px 0 0;font-size:13px;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{margin-top:2px;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 6. Phân trang dạng viên thuốc */
+.pagi{margin-top:20px;display:flex;justify-content:center}
+.pagi div{display:flex;gap:4px;padding:6px;border:1px solid #fff;border-radius:0;background:var(--panel);overflow-x:auto;max-width:100%}
+.pagi button{min-width:36px;height:36px;border:1px solid #fff;border-radius:0;background:transparent;color:#fff}
+.pagi .on{background:#fff;color:#000;font-weight:700}
+
+@media (min-width:640px){main{padding-inline:12px}.tabs{margin-inline:-12px;padding-inline:12px}}
+@media (min-width:768px){.hsearch{display:block}.sortsel{display:none}.sort{display:flex}main{padding-inline:16px}.tabs{margin-inline:-16px;padding-inline:16px}.grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1024px){.side{display:block}body.menu .side{position:sticky;top:56px}main{padding-inline:20px}.tabs{margin-inline:-20px;padding-inline:20px}.grid{grid-template-columns:repeat(4,1fr);gap:16px 12px}}
+:root{--bd:rgba(255,255,255,.5);--bw:.5px}
+.ibtn,.hsearch input,.side a,.chips a,.bigsearch input,.bigsearch button,.pill,.sortsel,.badge,.play span,.pagi div,.pagi button{border-width:var(--bw);border-color:var(--bd)}
+.pill.on,.pagi .on{background:#d9d9d9}
+.banner{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:0;padding:12px clamp(14px,3vw,24px);width:fit-content;max-width:100%;margin:0 auto 6px;border:.5px solid var(--bd);background:radial-gradient(120% 140% at 100% 100%,#7a0010 0%,#2a0007 38%,#000 70%)}
+.banner svg.silk{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.tag18{display:inline-block;padding:1px 6px;border:.5px solid var(--bd);color:#ff4d5e;font-weight:800;font-size:11px;letter-spacing:.06em}
+.banner h2{margin:0;font-size:clamp(16px,2.4vw,20px);line-height:1.2;letter-spacing:-.02em;font-weight:800;color:#fff;max-width:none}
+.banner h2 em{display:inline;margin-left:.3em;font-style:normal;color:#e0101f}
+.banner p{margin:0;max-width:40em;font-size:12px;color:#d6d6dc}
+.bn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.bn-btn{display:inline-flex;align-items:center;height:26px;padding:0 12px;font-size:12px;border:.5px solid var(--bd);border-radius:0;color:#fff;font-weight:600}
+.bn-btn.red{background:#c4000f;border-color:rgba(255,255,255,.7)}
+.bn-btn:hover{background:#d9d9d9;color:#000}
+.bn-note{display:none}
+.banner{display:block;width:100%;max-width:100%;padding:0;margin:0 0 6px;border-radius:0;background:#000;border:.5px solid var(--bd)}
+.banner{margin:0;border-width:0 0 .5px}
+.marq{overflow:hidden;white-space:nowrap}
+.marq-track{display:flex;width:max-content;animation:marq 40s linear infinite}
+.marq:hover .marq-track{animation-play-state:paused}
+.marq-group{display:flex;flex:none}
+.marq-group span{display:inline-flex;align-items:center;padding:9px 0 9px 24px;font-weight:800;font-size:15px;letter-spacing:.04em;color:#fff}
+.marq-group span::after{content:"";width:6px;height:6px;margin-left:24px;background:#e0101f}
+.marq-group b{color:#e0101f;font-weight:800}
+@keyframes marq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.marq-track{animation:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="banner" aria-label="HXX.COM"><div class="marq"><div class="marq-track"><div class="marq-group"><span><b>HXX</b>.COM</span><span>Đêm nay, đừng ngủ sớm</span><span><b>HXX</b>.COM</span><span>Đêm nay, đừng ngủ sớm</span><span><b>HXX</b>.COM</span><span>Đêm nay, đừng ngủ sớm</span><span><b>HXX</b>.COM</span><span>Đêm nay, đừng ngủ sớm</span><span><b>HXX</b>.COM</span><span>Đêm nay, đừng ngủ sớm</span></div><div class="marq-group" aria-hidden="true"><span><b>HXX</b>.COM</span><span>Đêm nay, đừng ngủ sớm</span><span><b>HXX</b>.COM</span><span>Đêm nay, đừng ngủ sớm</span><span><b>HXX</b>.COM</span><span>Đêm nay, đừng ngủ sớm</span><span><b>HXX</b>.COM</span><span>Đêm nay, đừng ngủ sớm</span><span><b>HXX</b>.COM</span><span>Đêm nay, đừng ngủ sớm</span></div></div></div></section>
+<header class="hdr">
+  <div class="l">
+    <button class="ibtn" id="menu" aria-label="Bật/tắt menu">☰</button>
+    <a class="logo" href="#" aria-label="HXX.COM"><svg viewBox="0 0 330 84" height="30" aria-hidden="true"><text x="4" y="64" font-family="Poppins,'Segoe UI',Arial,sans-serif" font-size="68" font-weight="800" letter-spacing="-1"><tspan fill="#e0101f">HXX</tspan><tspan fill="#000" stroke="#6b6b72" stroke-width="1.5">.</tspan><tspan fill="#c9c9d0">COM</tspan></text></svg></a>
+  </div>
+  <form class="hsearch" onsubmit="return false"><input placeholder="Tìm tiêu đề, mã, diễn viên…" aria-label="Tìm kiếm"></form>
+  <div class="r">
+    <button class="ibtn" aria-label="Ngôn ngữ">VI ▾</button>
+    <div class="avatar" aria-hidden="true"></div>
+  </div>
+</header>
+
+<div class="body">
+  <aside class="side" aria-label="Điều hướng">
+    <a class="on" href="#"><i></i>Trang chủ</a>
+    <a href="#"><i></i>Thịnh hành</a>
+    <a href="#"><i></i>Phổ biến</a>
+    <a href="#"><i></i>Đánh dấu</a>
+    <hr>
+    <h4>Khám phá</h4>
+    <a href="#"><i></i>Tất cả danh mục</a>
+    <a href="#"><i></i>Diễn viên</a>
+  </aside>
+
+  <main>
+    <div class="wrap">
+
+      <section class="hero">
+        <form class="bigsearch" onsubmit="return false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input placeholder="Tìm tiêu đề, mã, diễn viên…" aria-label="Tìm kiếm lớn">
+        </form>
+      </section>
+
+      <nav class="tabs" id="tabs" aria-label="Bộ lọc"></nav>
+
+      <div class="chips">
+        <a class="hi" href="#">Từ khóa 1</a><a href="#">Từ khóa 2</a><a class="hi" href="#">Từ khóa 3</a><a href="#">Từ khóa 4</a><a href="#">Từ khóa 5</a>
+      </div>
+
+      <select class="sortsel" aria-label="Sắp xếp" id="sortsel"></select>
+      <div class="sort" id="sort"></div>
+
+      <section class="grid" id="grid" aria-label="Danh sách video"></section>
+
+      <nav class="pagi" aria-label="Điều hướng trang"><div id="pagi"></div></nav>
+    </div>
+  </main>
+</div>
+
+<script>
+const tabs=["Mới nhất","Thịnh hành","Phổ biến","Loại A","Loại B","Loại C","Loại D","Loại E","Có phụ đề"];
+const sorts=["Ngày phát hành","Cập nhật gần đây","Lượt xem hằng ngày","Lượt xem hằng tuần","Lượt xem hằng tháng","Lượt xem hằng năm"];
+const el=id=>document.getElementById(id);
+function pills(box,list,cls){box.innerHTML=list.map((t,i)=>`<button class="${cls}${i?'':' on'}">${t}</button>`).join("");
+  box.onclick=e=>{const b=e.target.closest("button");if(!b)return;box.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on")}}
+pills(el("tabs"),tabs,"pill");pills(el("sort"),sorts,"pill");
+el("sortsel").innerHTML=sorts.map(s=>`<option>${s}</option>`).join("");
+el("grid").innerHTML=Array.from({length:20},(_,i)=>{
+  const n=String(i+1).padStart(3,"0"),badge=i%4===3?'<span class="badge">Nhãn</span>':'',actor=i%3?'<div class="sub">Tên người thực hiện</div>':'';
+  return `<a class="card" href="#"><div class="thumb">3 : 2${badge}<span class="dur">01:${String(10+i).padStart(2,"0")}:00</span><span class="play"><span>▶</span></span></div>
+  <div class="meta"><div class="code">MÃ-${n}</div><p class="ttl">Tiêu đề video giữ chỗ, tối đa hai dòng rồi cắt bớt nếu quá dài so với chiều rộng thẻ</p>${actor}</div></a>`}).join("");
+el("pagi").innerHTML=["‹",1,2,3,4,5,"…",40,"›"].map((p,i)=>`<button class="${p===1?'on':''}">${p}</button>`).join("");
+el("menu").onclick=()=>document.body.classList.toggle("menu");
+</script>
+</body>
+</html>
